@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2 style="margin-bottom: 20px;">Support Center</h2>
+
+<div class="card">
+    <h3>Frequently Asked Questions</h3>
+    <div style="margin-top: 15px;">
+        <details style="margin-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 10px;">
+            <summary style="cursor: pointer; font-weight: 500;">How do I receive my product?</summary>
+            <p style="font-size: 14px; color: #aaa; margin-top: 8px;">After a successful payment, your product details (email/password) will be sent instantly to your Telegram chat and also available in your Order History.</p>
+        </details>
+        <details style="margin-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 10px;">
+            <summary style="cursor: pointer; font-weight: 500;">What payment methods are supported?</summary>
+            <p style="font-size: 14px; color: #aaa; margin-top: 8px;">We support internal wallet balance (instant) and Binance USDT (BSC network) with automatic verification.</p>
+        </details>
+        <details style="margin-bottom: 10px;">
+            <summary style="cursor: pointer; font-weight: 500;">Is there a warranty?</summary>
+            <p style="font-size: 14px; color: #aaa; margin-top: 8px;">Yes, each product has a specific warranty period mentioned in the product details. Contact support if you face any issues.</p>
+        </details>
+    </div>
+</div>
+
+<div class="card">
+    <h3>Contact Admin</h3>
+    <textarea id="support-msg" placeholder="Describe your issue here..." style="width: 100%; height: 100px; padding: 12px; border-radius: 8px; background: rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.1); color: white; margin: 15px 0; resize: none;"></textarea>
+    <button onclick="sendSupport()" class="btn">Send Message</button>
+</div>
+
+<div style="text-align: center; margin-top: 20px;">
+    <a href="https://t.me/BunnyToolsChannel" class="btn btn-outline" style="display: inline-block; width: auto; padding: 10px 30px;">Join our Channel</a>
+</div>
+
+<script>
+    function sendSupport() {
+        const msg = document.getElementById('support-msg').value;
+        if (!msg) return showToast("Please enter a message");
+        tg.sendData(JSON.stringify({action: "contact_admin", user_id: getUserId(), message: msg}));
+        tg.close();
+    }
+</script>
+{% endblock %}

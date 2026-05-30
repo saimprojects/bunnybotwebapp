@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2 style="margin-bottom: 20px;">Order History</h2>
+
+{% for order in orders %}
+<div class="card">
+    <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 10px;">
+        <div>
+            <h3 style="color: var(--primary-hover);">#{{ order[0] }}</h3>
+            <p style="font-size: 12px; color: #aaa;">{{ order[7].strftime('%Y-%m-%d %H:%M') }}</p>
+        </div>
+        <span class="badge badge-success">{{ order[6] }}</span>
+    </div>
+    <p><strong>{{ order[9] }}</strong> (x{{ order[3] }})</p>
+    <p style="margin-bottom: 15px;">Total: ${{ order[4] }} via {{ order[5] }}</p>
+    
+    <div style="background: rgba(0,0,0,0.3); padding: 12px; border-radius: 8px;">
+        <p style="font-size: 12px; color: #aaa; margin-bottom: 5px;">Delivery Details:</p>
+        {% set details = order[8] %}
+        {% for item in details %}
+        <div style="margin-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 5px;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <code style="font-size: 11px;">{{ item.email }}</code>
+                <button onclick="copyText('{{ item.email }}')" style="background: none; border: none; color: var(--primary); font-size: 11px;">Copy</button>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <code style="font-size: 11px;">{{ item.password }}</code>
+                <button onclick="copyText('{{ item.password }}')" style="background: none; border: none; color: var(--primary); font-size: 11px;">Copy</button>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% else %}
+<div class="card" style="text-align: center;">
+    <p>You haven't made any orders yet.</p>
+    <a href="/products" class="btn" style="margin-top: 15px;">Go Shopping</a>
+</div>
+{% endfor %}
+
+<script>
+    function copyText(text) {
+        navigator.clipboard.writeText(text);
+        showToast("Copied to clipboard!");
+    }
+</script>
+{% endblock %}

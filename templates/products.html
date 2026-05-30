@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2 style="margin-bottom: 20px;">Digital Shop</h2>
+
+{% for product in products %}
+<div class="card">
+    <div style="display: flex; justify-content: space-between; align-items: start;">
+        <h3>{{ product[1] }}</h3>
+        <span class="badge badge-success">{{ product[4] }} in stock</span>
+    </div>
+    <p style="font-size: 14px; color: #aaa; margin: 5px 0;">{{ product[8] }} • {{ product[2] }}</p>
+    <p style="margin: 10px 0;">{{ product[5][:80] }}...</p>
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 15px;">
+        <h2 style="color: var(--primary-hover);">${{ product[3] }}</h2>
+        <a href="/product/{{ product[0] }}" class="btn" style="width: auto; padding: 10px 25px;">View Details</a>
+    </div>
+</div>
+{% else %}
+<div class="card" style="text-align: center;">
+    <p>No products available right now.</p>
+</div>
+{% endfor %}
+{% endblock %}

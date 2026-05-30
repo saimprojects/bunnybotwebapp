@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card" style="text-align: center;">
+    <p style="opacity: 0.8;">Available Balance</p>
+    <h1 style="font-size: 36px;">${{ user[3] if user else '0.00' }} USDT</h1>
+</div>
+
+<div style="display: flex; gap: 10px; margin-bottom: 20px;">
+    <button onclick="showPanel('deposit')" class="btn" style="flex: 1;">Deposit</button>
+    <button onclick="showPanel('withdraw')" class="btn btn-outline" style="flex: 1;">Withdraw</button>
+</div>
+
+<div id="deposit-panel" class="card" style="display: none;">
+    <h3>Deposit USDT</h3>
+    <p style="font-size: 14px; margin: 10px 0;">Send USDT (BSC/BEP20) to the address below:</p>
+    <div style="background: rgba(0,0,0,0.2); padding: 10px; border-radius: 8px; word-break: break-all; margin-bottom: 15px;">
+        <code id="wallet-addr">0x1234...5678</code>
+    </div>
+    <button onclick="copyAddr()" class="btn btn-outline" style="margin-bottom: 10px;">Copy Address</button>
+    <button onclick="notifyDeposit()" class="btn">I've Sent the Payment</button>
+</div>
+
+<div id="withdraw-panel" class="card" style="display: none;">
+    <h3>Withdraw USDT</h3>
+    <input type="number" id="withdraw-amount" placeholder="Amount (Min $20)" style="width: 100%; padding: 12px; border-radius: 8px; background: rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.1); color: white; margin: 10px 0;">
+    <input type="text" id="withdraw-addr" placeholder="USDT BSC Address" style="width: 100%; padding: 12px; border-radius: 8px; background: rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.1); color: white; margin-bottom: 15px;">
+    <button onclick="requestWithdraw()" class="btn">Submit Request</button>
+</div>
+
+<h3>Recent Transactions</h3>
+<div style="margin-top: 15px;">
+    {% for tx in transactions %}
+    <div class="card" style="padding: 15px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center;">
+        <div>
+            <p style="font-weight: bold; text-transform: capitalize;">{{ tx[2] }}</p>
+            <p style="font-size: 12px; color: #aaa;">{{ tx[4].strftime('%Y-%m-%d %H:%M') }}</p>
+        </div>
+        <h3 style="color: {{ 'var(--success)' if tx[3] > 0 else 'var(--danger)' }}">
+            {{ '+' if tx[3] > 0 else '' }}{{ tx[3] }}
+        </h3>
+    </div>
+    {% else %}
+    <p style="text-align: center; color: #aaa; margin-top: 20px;">No transactions yet.</p>
+    {% endfor %}
+</div>
+
+<script>
+    function showPanel(type) {
+        document.getElementById('deposit-panel').style.display = type === 'deposit' ? 'block' : 'none';
+        document.getElementById('withdraw-panel').style.display = type === 'withdraw' ? 'block' : 'none';
+    }
+
+    function copyAddr() {
+        const addr = document.getElementById('wallet-addr').innerText;
+        navigator.clipboard.writeText(addr);
+        showToast("Address copied!");
+    }
+
+    function notifyDeposit() {
+        tg.sendData(JSON.stringify({action: "deposit_notify", user_id: getUserId()}));
+        tg.close();
+    }
+
+    function requestWithdraw() {
+        const amt = document.getElementById('withdraw-amount').value;
+        const addr = document.getElementById('withdraw-addr').value;
+        if (!amt || !addr) return showToast("Please fill all fields");
+        tg.sendData(JSON.stringify({action: "withdraw", user_id: getUserId(), amount: amt, address: addr}));
+        tg.close();
+    }
+</script>
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card" style="background: linear-gradient(135deg, #612B81, #2D1B4D);">
+    <p style="opacity: 0.8; font-size: 14px;">Total Balance</p>
+    <h1 style="font-size: 32px;">${{ user[3] if user else '0.00' }} USDT</h1>
+    <div style="display: flex; gap: 10px; margin-top: 15px;">
+        <a href="/wallet" class="btn" style="background: rgba(255,255,255,0.2); flex: 1;">Deposit</a>
+        <a href="/products" class="btn" style="background: white; color: var(--primary); flex: 1;">Shop Now</a>
+    </div>
+</div>
+
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px;">
+    <a href="/history" class="card" style="margin-bottom: 0; text-align: center; text-decoration: none; color: inherit;">
+        <div style="font-size: 24px;">📋</div>
+        <p>Orders</p>
+    </a>
+    <a href="/profile" class="card" style="margin-bottom: 0; text-align: center; text-decoration: none; color: inherit;">
+        <div style="font-size: 24px;">👤</div>
+        <p>Profile</p>
+    </a>
+    <a href="/support" class="card" style="margin-bottom: 0; text-align: center; text-decoration: none; color: inherit;">
+        <div style="font-size: 24px;">🎧</div>
+        <p>Support</p>
+    </a>
+    <a href="/wallet" class="card" style="margin-bottom: 0; text-align: center; text-decoration: none; color: inherit;">
+        <div style="font-size: 24px;">💰</div>
+        <p>Wallet</p>
+    </a>
+</div>
+
+<div class="card">
+    <h3>Referral Program</h3>
+    <p style="font-size: 14px; margin: 10px 0;">Earn 10% from every purchase your friends make!</p>
+    <div style="background: rgba(0,0,0,0.2); padding: 10px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center;">
+        <code id="ref-link" style="font-size: 12px; color: #aaa;">t.me/BunnyToolsBot?start=ref_{{ user[0] if user else 'ID' }}</code>
+        <button onclick="copyRef()" style="background: none; border: none; color: var(--primary); font-weight: bold; cursor: pointer;">Copy</button>
+    </div>
+</div>
+
+<script>
+    function copyRef() {
+        const link = document.getElementById('ref-link').innerText;
+        navigator.clipboard.writeText(link);
+        showToast("Referral link copied!");
+    }
+</script>
+{% endblock %}

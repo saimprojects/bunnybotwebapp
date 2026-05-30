@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card" style="text-align: center;">
+    <div style="width: 80px; height: 80px; background: var(--primary); border-radius: 50%; margin: 0 auto 15px; display: flex; align-items: center; justify-content: center; font-size: 32px; font-weight: bold; border: 4px solid rgba(255,255,255,0.1);">
+        {{ user[1][0].upper() if user and user[1] else 'B' }}
+    </div>
+    <h3>{{ user[1] if user else 'User' }}</h3>
+    <p style="color: #aaa; font-size: 14px;">ID: {{ user[0] if user else '00000000' }}</p>
+    <p style="color: #aaa; font-size: 12px;">Joined: {{ user[2].strftime('%B %Y') if user else 'N/A' }}</p>
+</div>
+
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+    <div class="card" style="margin-bottom: 0;">
+        <p style="font-size: 12px; color: #aaa;">Balance</p>
+        <h3 style="color: var(--primary-hover);">${{ user[3] if user else '0.00' }}</h3>
+    </div>
+    <div class="card" style="margin-bottom: 0;">
+        <p style="font-size: 12px; color: #aaa;">Orders</p>
+        <h3>{{ user[4] if user else '0' }}</h3>
+    </div>
+    <div class="card" style="margin-bottom: 0;">
+        <p style="font-size: 12px; color: #aaa;">Referrals</p>
+        <h3>{{ user[5] if user else '0' }}</h3>
+    </div>
+    <div class="card" style="margin-bottom: 0;">
+        <p style="font-size: 12px; color: #aaa;">Earnings</p>
+        <h3>${{ user[6] if user else '0.00' }}</h3>
+    </div>
+</div>
+
+<div class="card" style="margin-top: 20px;">
+    <button onclick="copyRef()" class="btn btn-outline">Copy Referral Link</button>
+</div>
+
+<script>
+    function copyRef() {
+        const link = "t.me/BunnyToolsBot?start=ref_" + getUserId();
+        navigator.clipboard.writeText(link);
+        showToast("Referral link copied!");
+    }
+</script>
+{% endblock %}

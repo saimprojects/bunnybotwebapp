@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card">
+    <span class="badge badge-success">{{ product[8] }}</span>
+    <h1 style="margin: 10px 0;">{{ product[1] }}</h1>
+    <h2 style="color: var(--primary-hover); margin-bottom: 20px;">${{ product[3] }} USDT</h2>
+    
+    <h3>Description</h3>
+    <p style="margin-bottom: 15px;">{{ product[5] }}</p>
+    
+    <h3>Features</h3>
+    <ul style="margin: 10px 0 20px 20px; color: #ccc;">
+        {% for feature in product[6].split(',') %}
+        <li>{{ feature.strip() }}</li>
+        {% endfor %}
+    </ul>
+    
+    <div style="background: rgba(255,255,255,0.05); padding: 15px; border-radius: 12px; margin-bottom: 20px;">
+        <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+            <span>Warranty</span>
+            <span style="color: var(--success);">{{ product[7] }}</span>
+        </div>
+        <div style="display: flex; justify-content: space-between;">
+            <span>Duration</span>
+            <span>{{ product[2] }}</span>
+        </div>
+    </div>
+
+    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px;">
+        <span>Quantity</span>
+        <div style="display: flex; align-items: center; gap: 15px;">
+            <button onclick="changeQty(-1)" style="width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--primary); background: none; color: white;">-</button>
+            <span id="qty">1</span>
+            <button onclick="changeQty(1)" style="width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--primary); background: none; color: white;">+</button>
+        </div>
+    </div>
+
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-top: 15px; border-top: 1px solid rgba(255,255,255,0.1);">
+        <h3>Total</h3>
+        <h2 id="total-price">${{ product[3] }}</h2>
+    </div>
+
+    <button onclick="buy('wallet')" class="btn" style="margin-bottom: 10px;">Pay with Wallet</button>
+    <button onclick="buy('binance')" class="btn btn-outline">Pay with Binance (USDT)</button>
+</div>
+
+<script>
+    let qty = 1;
+    const price = {{ product[3] }};
+    const maxStock = {{ product[4] }};
+
+    function changeQty(delta) {
+        qty = Math.max(1, Math.min(maxStock, qty + delta));
+        document.getElementById('qty').innerText = qty;
+        document.getElementById('total-price').innerText = '$' + (qty * price).toFixed(2);
+    }
+
+    function buy(method) {
+        const payload = {
+            action: "order",
+            product_id: {{ product[0] }},
+            quantity: qty,
+            total: qty * price,
+            method: method
+        };
+        tg.sendData(JSON.stringify(payload));
+        tg.close();
+    }
+</script>
+{% endblock %}

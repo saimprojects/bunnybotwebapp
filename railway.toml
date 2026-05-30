@@ -1,0 +1,9 @@
+[build]
+builder = "nixpacks"
+
+[[services]]
+name = "webapp"
+startCommand = "gunicorn webapp.app:app"
+healthcheckPath = "/"
+healthcheckTimeout = 100
+healthcheckInterval = 30
